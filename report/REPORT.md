@@ -120,7 +120,7 @@ this character, is the Italian fluent, does it follow the context.
 
 | Condition | char. similarity (data ref.) | context | grammar err./100w | perplexity | mean words |
 |---|---|---|---|---|---|
-| A (no character) | 0.477 | 0.335 | 4.53 | 28.5 | 47.9 |
+| A (no character) | 0.486 | 0.361 | 4.70 | 25.2 | 47.9 |
 | B (retrieval) | **0.611** | **0.358** | 5.80 | 614 | 5.8 |
 | C (character) | 0.490 | 0.351 | 3.10 | 31.0 | 51.1 |
 
@@ -132,13 +132,23 @@ Same item, two methods, compared line by line (12 items):
 
 | Metric | C − A | 95% interval | p | items where C > A |
 |---|---|---|---|---|
-| character similarity | +0.013 | [−0.07, +0.07] | 0.79 | 6/12 |
-| profile similarity | +0.004 | [−0.05, +0.07] | 0.62 | 7/12 |
-| context similarity | +0.016 | [−0.08, +0.07] | 0.97 | 4/12 |
-| **perplexity** | **+2.5 (worse)** | [+2.2, +9.6] | **0.012** | — |
+| character similarity | +0.004 | [−0.066, +0.071] | 0.91 | 6/12 |
+| profile similarity | +0.011 | [−0.048, +0.067] | 0.72 | 7/12 |
+| context similarity | −0.010 | [−0.079, +0.065] | 0.80 | 4/12 |
+| **perplexity** | **+5.81 (worse)** | [+2.26, +9.64] | **0.012** | 10/12 |
+| grammar errors / 100 w | −1.77 (better) | [−3.53, −0.21] | 0.070 | 4/12 |
 
-**Six out of twelve is a coin flip.** All three style metrics fall inside the noise. The one result that
-survives is that **perplexity gets worse**: C's lines are harder for a language model to accept than A's.
+Paired bootstrap, 20,000 resamples, seed 2026; two-sided sign-flip permutation for p (`src/paired_stats.py`).
+
+**Six out of twelve is a coin flip.** The two character metrics sit inside the noise: C is ahead on
+`profile_sim` by 0.011 and on `centroid_sim` by 0.004, which is nothing against an item-level spread of
+±0.07. Context similarity actually moves the wrong way, with C ahead on 4 of 12 items.
+
+Two results point outside the noise, and they point in opposite directions. **Perplexity gets worse**
+(+5.81, 10 of 12 items, p = 0.012): a language model finds C's lines harder to accept. **Grammar errors
+go down** (−1.77 per 100 words, p = 0.070): C makes fewer outright mistakes. So the conditioning did
+change the output — it made the Italian cleaner and the continuation less predictable — but it did not
+move either character-similarity measure.
 
 ### 3.3 Human evaluation
 
@@ -306,5 +316,5 @@ python report/build_pdf.py
 | loss curves | `out/train_C_s42.log`, `out/train_A_s42.log` |
 | 294,912 parameters | `out/lora_C_s42/adapter_config.json` |
 | automatic metrics | `out/auto_metrics.json` |
-| paired test | §3.2, computed per item from `out/auto_metrics.json` (bootstrap 20,000, seed 2026) |
+| paired test | `out/paired_stats.json` (`src/paired_stats.py`: bootstrap 20,000, seed 2026) |
 | human scores | `data/judge_dialogue_ratings.csv` → `out/human_eval_single.json` |
