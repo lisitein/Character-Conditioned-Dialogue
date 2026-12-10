@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Blind rating · character-conditioned dialogue</title>
+<style>
+:root{--bg:#12141a;--card:#1b1e26;--fg:#e8e8e8;--dim:#9aa0a6;--acc:#e05252;--ok:#3fa66b;--bd:#2c313c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0e1015;border-bottom:1px solid var(--bd);padding:14px 22px;display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0;font-weight:600}
+header .hint{color:var(--dim);font-size:13px}
+.bar{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:14px}
+.bar b{color:var(--acc)}
+button{font:inherit;background:#252a34;color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover{background:#2f3542}
+button.sel{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+#save{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:600}
+.wrap{max-width:1080px;margin:0 auto;padding:22px}
+.item{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:18px 20px;margin-bottom:22px}
+.item.done{border-color:var(--ok)}
+.hdr{display:flex;gap:14px;align-items:baseline;font-size:13px;color:var(--dim);margin-bottom:10px}
+.hdr .who{font-size:16px;color:var(--acc);font-weight:600}
+.ctx{background:#0f1116;border-left:3px solid #3d4453;padding:10px 14px;border-radius:4px;color:#c9cdd4;font-size:14px;margin-bottom:16px}
+.ctx div+div{margin-top:6px}
+.ctx i{color:#7b8494;font-style:normal;font-size:12px;display:block}
+.ctx .far{opacity:.62;border-left:2px solid #2a2f3a;padding-left:10px}
+.ctx .note{color:#6f7787;font-size:11.5px;margin-top:8px;border-top:1px dashed #2a2f3a;padding-top:6px}
+.cand{border:1px solid var(--bd);border-radius:8px;padding:12px 14px;margin-bottom:14px;background:#171a21}
+.cand .lab{display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:#2d3341;font-weight:700;font-size:13px;margin-right:8px}
+.cand .txt{font-size:15.5px;color:#f0f1f3;margin:8px 0 12px}
+.scales{display:grid;grid-template-columns:110px 1fr;gap:8px 14px;align-items:center;font-size:13px;color:var(--dim)}
+.scales .btns{display:flex;gap:6px}
+.scales button{padding:4px 11px;min-width:36px}
+textarea{width:100%;margin-top:10px;background:#0f1116;color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:8px;font:inherit;font-size:13px;resize:vertical;min-height:38px}
+.foot{color:var(--dim);font-size:12px;margin:40px 0 20px;text-align:center}
+</style></head><body>
+<header>
+  <h1>Blind rating · conditions A vs C</h1>
+  <span class="hint">There is no line to guess: the original text cannot be recovered from this. Judge only whether the reply reads like something this character would say (1 = not at all, 5 = very much). The two candidates come from two different systems; both produced a complete reply, and neither is the "correct answer".</span>
+  <div class="bar">
+    <span>Rated <b id="done">0</b>/12</span>
+    <button id="save">Export CSV</button>
+  </div>
+</header>
+<div class="wrap" id="items"></div>
+<div class="foot">Candidate order is randomised per item. Keep the exported filename judge_dialogue_ratings.csv.</div>
+<script>
+const DATA = [{"item_id": "T08", "chapter": 38, "speaker": "Lucia", "ctx_prev1": "Il nostro povero padre Cristoforo...!", "ctx_prev2": "Sto bene quando vi vedo,", "ctx_prev3": "", "who_prev3": "", "who_prev1": "Lucia", "who_prev2": "", "candidates": [{"label": "X", "text": "Ma non è vero? Non si vede che il suo nome sia stato dato a lui da Dio; ma se lo fosse venuto per me io sarei andato in Paradiso senza aver fatto nulla di male: perché l'ho detto tutto quello scritto dal Padre al Figlio del Re (che era un uomo) ed egli ha preso le"}, {"label": "Y", "text": "Ma non è vero? Non si puٍ credere che sia cosى. E' un peccato per noi: perché il Signore ha fatto questo male; e se lo avesse detto di lui stesso a proposito della sua morte o del suo stato d’animo… ma io mi sono reso conto anche dell´aver visto la luce delle"}]}, {"item_id": "T12", "chapter": 38, "speaker": "Agnese", "ctx_prev1": "Oh! in quanto a questo mi scusi,", "ctx_prev2": "è il nostro cardinale arcivescovo, che Dio conservi.", "ctx_prev3": "è il nostro cardinale arcivescovo, che Dio conservi.", "who_prev3": "don Abbondio", "who_prev1": "Agnese", "who_prev2": "don Abbondio", "candidates": [{"label": "X", "text": "perché io sono un uomo d'affari? E se lo dica per carità; ma chi ha detto la verità su questa faccenda?... Io ho fatto tutto quello necessario affinché fosse possibile: da me era stato dato una buona notizia... Ma quando ci fu l’arrivo del papa Giovanni Paolo II nel paese dove aveva trascorso le vacanze"}, {"label": "Y", "text": "perché non ho mai detto di aver fatto un'opera simile? E se ne parlasse con me; ma io sono venuto da te per chiedergli cosa fosse successo: e quando la mia voce fu scossa dal dolore del mio cuore... [SONDRAI]. Ma voi avete voluto dire tutto quello scritto al Papa"}]}, {"item_id": "T04", "chapter": 36, "speaker": "Lucia", "ctx_prev1": "Ora sappiate che noi, deputati alla cura dell'anime in questo luogo, abbiamo, per tutti quelli che ricorrono a noi, le più ampie facoltà della Chiesa; e che per conseguenza, io posso, quando voi lo chiediate, sciogliervi dall'obbligo, qualunque sia, che possiate aver contratto a cagion di codesto voto.", "ctx_prev2": "Sì, che lo credo.", "ctx_prev3": "Capisco,", "who_prev3": "Renzo", "who_prev1": "", "who_prev2": "", "candidates": [{"label": "X", "text": "Ma non è vero? Non si tratta solo del fatto: il motivo era quello stesso! E se volete far credere al vostro Dio tutto ciٍ dovete sapere perché vi siete state fatte ingannare da un uomo come me... Per quanto riguarda l'\"aver detto\" (come dicevamo) \"non ho mai creduto\", ma"}, {"label": "Y", "text": "Ma non vi è dubbio? Non ci sono dubbi: la vostra fede puٍ essere fatta valere anche da chi ha fatto il diavolo! E se si vuole far credere al Signore Gesù Cristo (che pure egli era un uomo), allora bisogna fare tutto quello necessario affinché possa farlo bene ai suoi figliuoli"}]}, {"item_id": "T11", "chapter": 38, "speaker": "Renzo", "ctx_prev1": "ma si può anche ringraziare il cielo, che ce n'abbia liberati. Ora, tornando a noi, vi ripeto: fate voi altri quel che credete. Se volete che vi mariti io, son qui; se vi torna più comodo in altra maniera, fate voi altri. In quanto alla cattura, vedo anch'io che, non essendoci ora più nessuno che vi tenga di mira, e voglia farvi del male, non è cosa da prendersene gran pensiero: tanto più, che c'è", "ctx_prev2": "E fai il tuo, dovere,", "ctx_prev3": "E fai il tuo, dovere,", "who_prev3": "don Abbondio", "who_prev1": "don Abbondio", "who_prev2": "don Abbondio", "candidates": [{"label": "X", "text": "Non ci sono state le cose buone? Che sia vero! Ma la verità era già certa... Per questo mi dispiace molto per lei!... Oh sى chereste un giorno dorme con me?... Io voglio bene tutto quello detto al Signore vostro Dio mio padre… [SONDATO CONTRARIO DI SICILIA"}, {"label": "Y", "text": "Non ci sono state le cose buone? Che sia vero! Ma la verità era già certa... Per questo mi dispiace molto per lei!... Oh sى cherubini ha fatto un buon lavoro nel suo paese… Ah no?! No signor padre mio?... Io ho detto tutto quello scritto al riguardo."}]}, {"item_id": "T09", "chapter": 38, "speaker": "don Abbondio", "ctx_prev1": "Questo non ci ha che fare,", "ctx_prev2": "che il Signore gli avrà usato misericordia.", "ctx_prev3": "lei ha ancora un po'di quel mal di capo. Ma senta, senta.", "who_prev3": "Renzo", "who_prev1": "don Abbondio", "who_prev2": "", "candidates": [{"label": "X", "text": "ma questo è un'altra cosa: la sua grazia sarà concessa a tutti coloro i quali sono stati battezzati; e se essi saranno perdonati per loro stessi peccati commessi da Dio stesso (cf Gv 1), allora si tratta di una buona notizia! E poi chi lo farà? Io dico io perché mi sento molto bene"}, {"label": "Y", "text": "ma questo è un'altra cosa: se Dio vuole bene a tutti i suoi figliuoli per la salvezza del mondo intero; allora lo farà anche lui stesso! E poi tutto sarà cosى? Non c''è più bisogno dٍ perché l`uomo deve essere sempre pronto ad accettare questa grazia divina"}]}, {"item_id": "T05", "chapter": 36, "speaker": "Lucia", "ctx_prev1": "Raccontatele quel che avete veduto,", "ctx_prev2": "che chiedo al Signore una grazia, e ben grande: di finire i miei giorni in servizio del prossimo. Se me la volesse ora concedere, ho bisogno che tutti quelli che hanno carità per me, m'aiutino a ringraziarlo. Via; date a Renzo le vostre commissioni per vostra madre.", "ctx_prev3": "la vedrò ancora? Io sono guarita, io che non fo nulla di bene a questo mondo; e lei...!", "who_prev3": "Lucia", "who_prev1": "Lucia", "who_prev2": "", "candidates": [{"label": "X", "text": "perché non vi è stato un giorno più bello della mia vita! Che cosa ha fatto? E se ne parlasse bene il mio padre o l’amico suo fratello... ma io mi sono detto tutto quello scritto da lui stesso… Oh Dio sى!... oh mamma no?... Ah papà son contento darti questo tempo anche lei"}, {"label": "Y", "text": "perché non vi è stato un giorno più bello della mia vita! Non ci sono state altre cose da fare? E se voi volete andate avanti con questo vostro lavoro... fatevi bene anche il mio mestiere!... Ma io voglio andare via senza averte fatto altro male alla gente."}]}, {"item_id": "T10", "chapter": 38, "speaker": "don Abbondio", "ctx_prev1": "E fai il tuo, dovere,", "ctx_prev2": "Io gli ho perdonato di cuore,", "ctx_prev3": "Io gli ho perdonato di cuore,", "who_prev3": "Renzo", "who_prev1": "don Abbondio", "who_prev2": "Renzo", "candidates": [{"label": "X", "text": "che io sia stato un uomo onesto; ma se tu fossi andato a fare questo? Non è vero! Se avessi fatto quello per me sarebbe stata una cosa più grave: perché la mia vita era finita con lui... Ma allora…io voglio bene tutto quel maledetto tempo da te stesso perduto nel mio letto!... Oh Dio"}, {"label": "Y", "text": "e non lo so. Non mi sa che cosa è successo; ma se io fossi stato un uomo onesto avrei fatto tutto per me stesso: perché la mia vita era stata fatta da Dio! Ma questo mio peccato ha portato a morte tutti coloro i quali sono stati battezzati in questa terra? Che sia vero?"}]}, {"item_id": "T02", "chapter": 34, "speaker": "Renzo", "ctx_prev1": "Ve l'auguro a tutti, con tutto il cuore,", "ctx_prev2": "bevi alla nostra salute", "ctx_prev3": "e vi ringrazio con tutto il cuore.", "who_prev3": "Renzo", "who_prev1": "Renzo", "who_prev2": "", "candidates": [{"label": "X", "text": "che non si possa fare altro per la vita di un uomo! Che cosa è successo? E se ci fosse stato una volta questo giorno io sarei andato via; ma ora mi sono svegliato da quel momento: ho visto le cose più belle del mondo…e poi c’è stata qualche altra bella giornata...ma adesso"}, {"label": "Y", "text": "che non si puٍ fare altro. E se ne va bene; e poi ci sarà un giorno di riposo per noi"}]}, {"item_id": "T01", "chapter": 34, "speaker": "Renzo", "ctx_prev1": "val più uno di noi che cento di que'poltroni.", "ctx_prev2": "Ah ah! vedi se noi sappiamo proteggere i galantuomini?", "ctx_prev3": "Quella signora,", "who_prev3": "Renzo", "who_prev1": "", "who_prev2": "", "candidates": [{"label": "X", "text": "Ma, signor marchese... non è vero!... Non si sa bene cosa vuol dire questo: \"Non ci sono dei gatti e degli animali; ma chi ha un gatto o una bestia?\" E allora il povero diavolo lo fa chiamare la sua padroncina per fargli capire a tutti quanti gli hanno fatto male quel cane ed agli altri"}, {"label": "Y", "text": "Ma non è vero: io sono un uomo d’onore; ma il signor marchese ha fatto una cosa per me impossibile... Non so come si possa fare a far questo signore stesso!... E allora ci vuole la sua vendetta?... Che diavolo volete voi dirvi tutto quello avete detto?! Per carità mia sorella mi dispiace molto perché"}]}, {"item_id": "T07", "chapter": 36, "speaker": "fra Cristoforo", "ctx_prev1": "Chi sa che il Signore ci faccia la grazia di rivederci ancora tutti!", "ctx_prev2": "A rivederci, Lucia...! e anche lei, dunque, quella buona signora,", "ctx_prev3": "A rivederci, Lucia...! e anche lei, dunque, quella buona signora,", "who_prev3": "Renzo", "who_prev1": "Lucia", "who_prev2": "Renzo", "candidates": [{"label": "X", "text": "Ma non è vero? Non si puٍ credere a me: io sono un uomo d'amore; ma se lo fossi stato per voi allora sarebbe venuto meno male da questo mondo."}, {"label": "Y", "text": "Ma non è cosى? Non si puٍ dire: perché l'uomo ha fatto bene a me. E se lo fa male per lui stesso; o meglio no… ma io sono un uomo d’amore con Dio ed ho sempre amato Lui come suo padre era stato in passato (come diceva don Abbondio)"}]}, {"item_id": "T03", "chapter": 36, "speaker": "Lucia", "ctx_prev1": "Non avete nessun altro motivo che vi trattenga dal mantener la promessa che avete fatta a Renzo?", "ctx_prev2": "Io non pensavo che fosse male, da dovermene confessare: e quel poco bene che si può fare, si sa che non bisogna raccontarlo.", "ctx_prev3": "Ma...", "who_prev3": "Renzo", "who_prev1": "", "who_prev2": "", "candidates": [{"label": "X", "text": "No! no; è un'altra cosa... ma io ho detto tutto quello scritto in proposito di lei per lui… perché il suo cuore era cosى forte come una bestia morta o morto nel sonno del padre quando aveva fatto le cose giuste al marito stesso (come diceva don Abbondio) ed egli ha avuto modo d"}, {"label": "Y", "text": "No! no; ma io ho fatto un'altra cosa per dirglielo di più... perché il mio cuore è stato cosى mal dosso quando mi ha detto questo giorno al signor Donnino de Sanciotte!... E poi ci sono state le cose dette ai miei fratelli?... Che ne dite voi del tutto quello"}]}, {"item_id": "T06", "chapter": 36, "speaker": "Renzo", "ctx_prev1": "Se avete bisogno di danari,", "ctx_prev2": "che ho trovata qui un'altra madre, che verrò con questa più presto che potrò, e che spero, spero di trovarla sana.", "ctx_prev3": "che ho trovata qui un'altra madre, che verrò con questa più presto che potrò, e che spero, spero di trovarla sana.", "who_prev3": "Lucia", "who_prev1": "Renzo", "who_prev2": "Lucia", "candidates": [{"label": "X", "text": "se volete voi a casa vostra; ma non vi siete mai state? Non potete far altro per la mia vita! E poi ci sono le cose da fare: io voglio bene tutto quello chè stato fatto il padre mio marito... Io vorrei anche questo perché mi ha detto al signor Povero suo fratello morto!... Ma"}, {"label": "Y", "text": "se volete voi a casa vostra; ma non vi siete mai state trovate in quel paese? E cosa ne pensate del vostro padre: è stato tutto bene per lei! Che sia il suo modo migliore da fare questo lavoro?"}]}];
+const state = {};
+const LABELS = ['X','Y'];
+const DIMS = [['character','is this the character'],['fluency','is the Italian fluent'],['coherence','does it follow the context']];
+const wrap = document.getElementById('items');
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+DATA.forEach(function(d,idx){
+  const el = document.createElement('div');
+  el.className='item'; el.id='it'+idx;
+  let html = '<div class="hdr"><span>#'+(idx+1)+'</span><span>cap '+d.chapter+'</span><span class="who">'+esc(d.speaker)+'</span></div>';
+  html += '<div class="ctx">'
+        + (d.ctx_prev3 ? '<div class="far"><i>earlier line ⓪ (scene only; the model never saw this)</i>'+esc(d.ctx_prev3)+'</div>' : '')
+        + (d.ctx_prev2 ? '<div><i>context ① earlier'+' · '+(d.who_prev2?esc(d.who_prev2):'unattributed')+'</i>'+esc(d.ctx_prev2)+'</div>' : '')
+        + '<div><i>context ② immediately before'+' · '+(d.who_prev1?esc(d.who_prev1):'unattributed')+'</i>'+esc(d.ctx_prev1||'(none)')+'</div>'
+        + '<div class="note">① then ② is the order of time; either line may be spoken by someone other than '+esc(d.speaker)+'.</div></div>';
+  d.candidates.forEach(function(c,i){
+    const k = d.item_id+'|'+c.label;
+    html += '<div class="cand"><div><span class="lab">'+c.label+'</span></div>'
+          + '<div class="txt">'+esc(c.text||'(empty output)')+'</div><div class="scales">';
+    DIMS.forEach(function(dm){
+      html += '<span>'+dm[0]+' <span style="color:#5c6474">· '+dm[1]+'</span></span><span class="btns" data-k="'+k+'" data-dim="'+dm[0]+'">';
+      for(let v=1;v<=5;v++) html += '<button data-v="'+v+'">'+v+'</button>';
+      html += '</span>';
+    });
+    html += '</div><textarea placeholder="note (optional)"></textarea></div>';
+  });
+  el.innerHTML = html;
+  el.querySelectorAll('.btns button').forEach(function(b){
+    b.onclick = function(){
+      const span = b.parentElement, k = span.dataset.k, dim = span.dataset.dim;
+      state[k] = state[k] || {};
+      state[k][dim] = +b.dataset.v;
+      span.querySelectorAll('button').forEach(x=>x.classList.toggle('sel', x===b));
+      refresh();
+    };
+  });
+  el.querySelectorAll('textarea').forEach(function(ta,i){
+    const k = d.item_id+'|'+LABELS[i];
+    ta.oninput = function(){ state[k]=state[k]||{}; state[k].note = ta.value; };
+  });
+  wrap.appendChild(el);
+});
+function refresh(){
+  let done=0;
+  DATA.forEach(function(d){
+    const ok = d.candidates.every(c => { const s=state[d.item_id+'|'+c.label]||{}; return DIMS.every(dm=>s[dm[0]]); });
+    if(ok) done++;
+    const el=document.getElementById('it'+DATA.indexOf(d)); if(el) el.classList.toggle('done', ok);
+  });
+  document.getElementById('done').textContent=done;
+}
+document.getElementById('save').onclick=function(){
+  const cols=['item_id','chapter','speaker','candidate','character','fluency','coherence','note'];
+  const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';
+  const lines=[cols.join(',')];
+  DATA.forEach(function(d){
+    d.candidates.forEach(function(c){
+      const s=state[d.item_id+'|'+c.label]||{};
+      lines.push([d.item_id,d.chapter,d.speaker,c.label,s.character||'',s.fluency||'',s.coherence||'',s.note||''].map(q).join(','));
+    });
+  });
+  const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='judge_dialogue_ratings.csv'; a.click(); URL.revokeObjectURL(a.href);
+};
+refresh();
+</script></body></html>

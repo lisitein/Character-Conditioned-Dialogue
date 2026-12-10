@@ -1,0 +1,32 @@
+{
+  "rater": "single",
+  "kappa": null,
+  "n_rows": 24,
+  "n_skipped": 0,
+  "per_dimension": {
+    "character": {
+      "mean_A": 3.167,
+      "mean_C": 2.417,
+      "delta_C_minus_A": -0.75,
+      "n_items_C_gt_A": 3,
+      "n_paired": 12,
+      "sd_diff": 1.422
+    },
+    "fluency": {
+      "mean_A": 2.167,
+      "mean_C": 1.833,
+      "delta_C_minus_A": -0.333,
+      "n_items_C_gt_A": 4,
+      "n_paired": 12,
+      "sd_diff": 1.775
+    },
+    "coherence": {
+      "mean_A": 3.0,
+      "mean_C": 2.417,
+      "delta_C_minus_A": -0.583,
+      "n_items_C_gt_A": 2,
+      "n_paired": 12,
+      "sd_diff": 1.311
+    }
+  }
+}

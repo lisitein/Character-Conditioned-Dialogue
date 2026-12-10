@@ -1,0 +1,142 @@
+# Character table for the *I promessi sposi* dialogue corpus.
+#
+# One entry per canonical character.  Keys
+# ----------------------------------------
+# canon     canonical name that ends up in `dialogues.csv`
+# aliases   surface forms the attribution rules may see in the TEI text
+#           (matched case-insensitively on word boundaries, so "don Abbondio",
+#           "Don Abbondio" and "abbondio" all resolve here)
+# role      short functional description (used in the report, not in prompts)
+# profile   the [PROFILE] string handed to the model.  Two short sentences, in
+#           Italian, describing *how the character talks* (not who he is).
+#           Written from the novel; the report states they are author-written
+#           and that this is a limitation of the semantic-similarity metric.
+#
+# `aliases_false` is the inverse list: capitalised tokens that look like names
+# to a naive rule but are adverbs / interjections ("Poi", "Ma", "Così" ...).
+# The build asserts none of them ever becomes a speaker.
+
+version: "1.0"
+
+characters:
+  - canon: Renzo
+    aliases: ["Renzo", "Lorenzo Tramaglino", "Lorenzo"]
+    role: "protagonista maschile, contadino di Pescarenico"
+    profile: "Contadino giovane e diretto. Parla in modo semplice e concitato, con domande brevi e imprecazioni popolari."
+
+  - canon: Lucia
+    aliases: ["Lucia", "Lucia Mondella"]
+    role: "protagonista femminile"
+    profile: "Ragazza devota e misurata. Parla con dolcezza e pudore, invoca la Madonna e la Provvidenza, e usa frasi brevi e sommesse."
+
+  - canon: don Abbondio
+    aliases: ["Abbondio"]
+    role: "curato di villaggio, codardo"
+    profile: "Curato pauroso e prudente fino alla viltà. Parla in modo tortuoso, si schermisce, cerca di rimandare e di non compromettersi."
+
+  - canon: Agnese
+    aliases: ["Agnese"]
+    role: "madre di Lucia"
+    profile: "Donna di campagna esperta e pratica. Parla con franchezza popolare, dà consigli concreti e non si lascia intimidire."
+
+  - canon: don Rodrigo
+    aliases: ["Rodrigo"]
+    role: "signorotto tiranno"
+    profile: "Signorotto arrogante e violento. Parla con disprezzo e minacce, in frasi brevi e imperiose."
+
+  - canon: Perpetua
+    aliases: ["Perpetua"]
+    role: "governante del curato"
+    profile: "Serva chiacchierona e curiosa. Parla molto e in fretta, con domande insistenti e un tono tra l'ironico e il lamentoso."
+
+  - canon: fra Cristoforo
+    aliases: ["Cristoforo", "Lodovico"]
+    role: "cappuccino, guida morale"
+    profile: "Frate austero e caritatevole, già gentiluomo. Parla con gravità e fermezza, in periodi ampi e solenni, citando Dio e la misericordia."
+
+  - canon: fra Federigo
+    aliases: ["Federigo"]
+    role: "cardinale Borromeo"
+    profile: "Cardinale umile e autorevole. Parla con solennità mite, in frasi pacate che esortano alla conversione e al perdono."
+
+  - canon: Attilio
+    aliases: ["Attilio"]
+    role: "cugino spavaldo di don Rodrigo"
+    profile: "Giovane nobile spavaldo e beffardo. Parla con ironia tagliente, con battute brevi e allusioni provocatorie."
+
+  - canon: Griso
+    aliases: ["Griso"]
+    role: "bravo al servizio di don Rodrigo"
+    profile: "Servitore infido e servile. Parla con ossequio esagerato, mescolato a malizia e a vanto delle proprie imprese."
+
+  - canon: Tonio
+    aliases: ["Tonio"]
+    role: "contadino, fratello di Gervaso"
+    profile: "Contadino povero e un po' tonto. Parla in modo confuso e impacciato, chiedendo e promettendo senza grande fermezza."
+
+  - canon: Gertrude
+    aliases: ["Gertrude", "monaca di Monza"]
+    role: "la monaca di Monza"
+    profile: "Monaca inquieta e ambigua. Parla con freddezza altera, a tratti sospesa tra il rimprovero e la confidenza."
+
+  - canon: Ferrer
+    aliases: ["Ferrer"]
+    role: "gran cancelliere spagnolo"
+    profile: "Funzionario spagnolo in italiano stentato. Parla con formule ufficiali e ossequiose, miste a spagnolismi e a errori di lingua."
+
+  - canon: Tadino
+    aliases: ["Tadino"]
+    role: "segretario di Ferrer"
+    profile: "Segretario servizievole. Parla poco, in tono basso e conciliante, per assecondare il superiore."
+
+  - canon: Nibbio
+    aliases: ["Nibbio"]
+    role: "sgherro dell'Innominato"
+    profile: "Bravo brutale ma professionale. Parla in modo secco e burbero, senza giri di parole."
+
+  - canon: l'Innominato
+    aliases: ["Innominato"]
+    role: "signore del castello, poi convertito"
+    profile: "Signore potente e tormentato. Parla in frasi brevi e imperiose, che dopo la conversione diventano esitanti e quasi supplichevoli."
+
+  - canon: Menico
+    aliases: ["Menico"]
+    role: "ragazzo messaggero"
+    profile: "Ragazzo di strada. Parla in modo affannato e sgrammaticato, riferendo ordini e gridando l'allarme."
+
+  - canon: Gervaso
+    aliases: ["Gervaso"]
+    role: "contadino, fratello di Tonio"
+    profile: "Contadino sciocco e ridanciano. Parla con battute inopportune e una leggerezza fuori luogo."
+
+# Capitalised tokens that a naive "capital word near a quote" rule picks up.
+aliases_false:
+  ["Poi", "Ma", "Così", "Dio", "Il", "La", "Io", "Non", "Si", "Sì", "Se",
+   "Cosa", "Che", "Chi", "Quando", "Come", "Qui", "Qua", "Ora", "Dopo",
+   "Signore", "Signor", "Milano", "Ripamonti", "No", "Eh", "Oh", "Ah", "E",
+   "Mi", "Ti", "Ci", "Vi", "Lo", "Le", "Li", "Un", "Una", "Uno", "In", "A",
+   "Al", "Alla", "Da", "Di", "Del", "Per", "Con", "Su", "Nel", "Nella",
+   "Questa", "Questo", "Quel", "Quella", "Volete", "Vorrei", "Ecco", "Sono",
+   "Son", "Era", "O", "Anche", "Ancora", "Allora", "Intanto", "Frattanto",
+   "Città", "Paese", "Strada", "Casa", "Dove", "Quand", "Gia", "Già"]
+
+# Shared attribution verbs (post-quote and pre-quote both use this list).
+verbs:
+  [disse, dire, dir, dice, diceva, disser,
+   rispose, rispondere, risponde, rispondeva, rispondendo,
+   riprese, ripigliare, ripigliò, ripigliando,
+   esclamò, esclamare, gridò, gridare, urlò,
+   soggiunse, soggiungere, soggionse,
+   continuò, proseguì, proseguire, seguitò,
+   domandò, domandare, chiese, chiedere,
+   replicò, replicare,
+   interruppe, interrompere, interrompendo,
+   concluse, conchiuse, concludere,
+   aggiunse, aggiungere, aggiungendo,
+   ripeté, ripetere, balbettò, balbettare,
+   mormorò, mormorare, bisbigliò, sussurrò,
+   proruppe, prorompere,
+   osservò, osservare,
+   confermò, negò, insisté, insistette,
+   pregò, pregare, supplicò, supplicare,
+   tacque, tacere, sospirò]

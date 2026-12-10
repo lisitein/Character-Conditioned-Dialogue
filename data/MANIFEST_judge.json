@@ -1,0 +1,13 @@
+{
+  "n_items": 12,
+  "n_candidates": 2,
+  "shuffle_seed": 7,
+  "generations": {
+    "A": "42b143a0c2d1d98450afffad4065a972784e3beef1d5ef118f3c63c2a081224c",
+    "C": "dc84993d4f7c36b86905328b6d6a6e301b67d8b6a539f8ab872e842dfdaa25c9"
+  },
+  "html_sha256": "14e4f75aeae5d0901d67b932415a1a75b8889d5f5a25c6039dcfab014fcc68ba",
+  "key_sha256": "8c25cdede8327c6907d08be411044dea93d2057d2290cec01f8a551294218fa8",
+  "permutation_sha256": "0e65c71aa439182da7452d464108a5fad5cb93aaa00e2d897b07e76c04411c57",
+  "warning": "judge_key.json must NOT be given to raters; publish it only after the scores are in."
+}

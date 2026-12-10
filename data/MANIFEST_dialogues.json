@@ -1,0 +1,74 @@
+{
+  "generated_by": "nlp_project/src/build_dialogues.py",
+  "characters_yaml_version": "1.0",
+  "source_sha256": "52e41df2e06435f8c10025513912ad1e95c07151be68aea62e7d2d9f69ef7022",
+  "output": "nlp_project/data/dialogues.csv",
+  "output_sha256": "835460dd761e6f89f5438ea7dfd1622ad4265477ba62f512e07cc3f1616a7b92",
+  "n_rows": 637,
+  "n_quotes_total": 2914,
+  "n_quotes_short_skipped_note": 40,
+  "n_quotes_cross_paragraph": 4,
+  "attribution_rate_over_all_quotes": 0.2186,
+  "rules": {
+    "post": 440,
+    "pre-noverb": 27,
+    "pre": 170
+  },
+  "speakers": {
+    "Renzo": 180,
+    "don Abbondio": 99,
+    "Agnese": 82,
+    "Lucia": 79,
+    "don Rodrigo": 43,
+    "fra Federigo": 31,
+    "Perpetua": 27,
+    "Attilio": 22,
+    "Griso": 13,
+    "Tadino": 13,
+    "Tonio": 11,
+    "fra Cristoforo": 9,
+    "l'Innominato": 7,
+    "Gertrude": 6,
+    "Nibbio": 6,
+    "Ferrer": 5,
+    "Menico": 3,
+    "Gervaso": 1
+  },
+  "splits": {
+    "train": 449,
+    "val": 100,
+    "test": 88
+  },
+  "split_ranges": {
+    "train": [
+      1,
+      28
+    ],
+    "val": [
+      29,
+      33
+    ],
+    "test": [
+      34,
+      38
+    ]
+  },
+  "columns": [
+    "chapter",
+    "turn",
+    "speaker",
+    "speaker_raw",
+    "text",
+    "ctx_prev1",
+    "ctx_prev2",
+    "ctx_speaker_prev1",
+    "ctx_speaker_prev2",
+    "n_words",
+    "attribution_rule",
+    "split"
+  ],
+  "deterministic": "no randomness; two runs must produce an identical sha256",
+  "alt_output": "nlp_project/data/dialogues_alt.csv",
+  "alt_output_sha256": "e2d8c153017761d936566ba16789712b0cd4bac9aca98b418c70ea2d78912008",
+  "alt_n_rows": 621
+}

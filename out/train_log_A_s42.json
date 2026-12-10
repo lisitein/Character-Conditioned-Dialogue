@@ -1,0 +1,102 @@
+{
+  "model": "GroNLP/gpt2-small-italian",
+  "cond": "A",
+  "seed": 42,
+  "device": "cuda",
+  "torch": "2.6.0+cu124",
+  "hyperparameters": {
+    "epochs": 8,
+    "batch": 8,
+    "grad_accum": 4,
+    "lr": 0.0002,
+    "max_len": 256,
+    "warmup_frac": 0.06,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "c_attn"
+    ],
+    "optimizer": "AdamW",
+    "weight_decay": 0.0,
+    "schedule": "linear warmup + cosine decay"
+  },
+  "n_train_rows_used": 449,
+  "n_train_examples": 449,
+  "n_val_examples": 100,
+  "trainable_params": 294912,
+  "total_params": 109178112,
+  "trainable_frac": 0.002701,
+  "epochs_log": [
+    {
+      "epoch": 1,
+      "train_loss": 4.70235,
+      "val_loss": 4.77412,
+      "lr": 0.00019754,
+      "steps": 14,
+      "elapsed_s": 10.1
+    },
+    {
+      "epoch": 2,
+      "train_loss": 4.62592,
+      "val_loss": 4.73127,
+      "lr": 0.00018187,
+      "steps": 28,
+      "elapsed_s": 17.8
+    },
+    {
+      "epoch": 3,
+      "train_loss": 4.55696,
+      "val_loss": 4.7128,
+      "lr": 0.00015396,
+      "steps": 42,
+      "elapsed_s": 25.6
+    },
+    {
+      "epoch": 4,
+      "train_loss": 4.53321,
+      "val_loss": 4.69808,
+      "lr": 0.00011523,
+      "steps": 57,
+      "elapsed_s": 33.4
+    },
+    {
+      "epoch": 5,
+      "train_loss": 4.50036,
+      "val_loss": 4.68678,
+      "lr": 7.659e-05,
+      "steps": 71,
+      "elapsed_s": 40.6
+    },
+    {
+      "epoch": 6,
+      "train_loss": 4.48511,
+      "val_loss": 4.68172,
+      "lr": 4.145e-05,
+      "steps": 85,
+      "elapsed_s": 49.0
+    },
+    {
+      "epoch": 7,
+      "train_loss": 4.48373,
+      "val_loss": 4.67971,
+      "lr": 1.506e-05,
+      "steps": 99,
+      "elapsed_s": 56.9
+    },
+    {
+      "epoch": 8,
+      "train_loss": 4.46884,
+      "val_loss": 4.6791,
+      "lr": 9.6e-07,
+      "steps": 114,
+      "elapsed_s": 65.1
+    }
+  ],
+  "restored_best_val_epoch": 8,
+  "adapter_dir": "nlp_project/out/lora_A_s42",
+  "final_train_loss": 4.46884,
+  "final_val_loss": 4.6791,
+  "loss_decreased": true,
+  "wall_clock_s": 65.2
+}
